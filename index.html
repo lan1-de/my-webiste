@@ -10,14 +10,7 @@
 </head>
 <body>
   <header class="hero">
-    <nav class="nav">
-      <a class="logo" href="index.html">Personal Blog</a>
-      <ul class="nav-links">
-        <li><a href="who.html">Who I Am</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+    <div id="site-nav"></div>
     <div class="hero-content">
   <img class="hero-photo" src="assets/cover.png" alt="Site cover">
       <div>
@@ -53,5 +46,15 @@
   <footer class="site-footer">
     <p>© 2025 Wang Dali — Student • Built as a demo. <a href="contact.html">Contact</a></p>
   </footer>
+  <script>
+    (function(){
+      function includeNav(){
+        fetch('nav.html').then(function(r){ if(!r.ok) throw new Error('nav not found'); return r.text(); }).then(function(html){
+          var el = document.getElementById('site-nav'); if(el) el.innerHTML = html;
+        }).catch(function(){ /* silent fallback */ });
+      }
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', includeNav); else includeNav();
+    })();
+  </script>
 </body>
 </html>

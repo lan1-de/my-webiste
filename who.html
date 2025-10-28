@@ -9,13 +9,7 @@
   <link rel="icon" href="assets/favicon.ico" sizes="32x32">
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="index.html">Wang Dali</a>
-    <nav>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+  <div id="site-nav"></div>
   <main class="container">
     <article class="bio">
   <img class="bio-photo" src="assets/fatcat.jpeg" alt="Wang Dali">
@@ -36,5 +30,15 @@
   <footer class="site-footer">
     <p><a href="index.html">Home</a> · <a href="projects.html">Projects</a> · <a href="contact.html">Contact</a></p>
   </footer>
+  <script>
+    (function(){
+      function includeNav(){
+        fetch('nav.html').then(function(r){ if(!r.ok) throw new Error('nav not found'); return r.text(); }).then(function(html){
+          var el = document.getElementById('site-nav'); if(el) el.innerHTML = html;
+        }).catch(function(){ });
+      }
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', includeNav); else includeNav();
+    })();
+  </script>
 </body>
 </html>

@@ -8,13 +8,7 @@
   <link rel="stylesheet" href="css/overrides.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="index.html">Wang Dali</a>
-    <nav>
-      <a href="who.html">Who I Am</a>
-      <a href="projects.html">Projects</a>
-    </nav>
-  </header>
+  <div id="site-nav"></div>
   <main class="container contact-page">
     <h1>Contact</h1>
     <div class="contact-grid">
@@ -38,5 +32,15 @@
   <footer class="site-footer">
     <p><a href="index.html">Home</a> · <a href="who.html">Who I Am</a> · <a href="projects.html">Projects</a></p>
   </footer>
+  <script>
+    (function(){
+      function includeNav(){
+        fetch('nav.html').then(function(r){ if(!r.ok) throw new Error('nav not found'); return r.text(); }).then(function(html){
+          var el = document.getElementById('site-nav'); if(el) el.innerHTML = html;
+        }).catch(function(){ });
+      }
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', includeNav); else includeNav();
+    })();
+  </script>
 </body>
 </html>
