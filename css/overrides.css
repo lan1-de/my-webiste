@@ -1,0 +1,9 @@
+/* Small responsive fixes and object-fit helpers */
+.hero-photo{object-fit:cover}
+.hero-photo.fullwidth{width:100%;height:auto;border-radius:12px}
+.bio-photo{object-fit:cover}
+.project-card img{object-fit:cover}
+
+@media(max-width:700px){
+  .hero-photo{width:100%;height:auto}
+}
